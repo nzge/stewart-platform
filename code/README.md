@@ -11,6 +11,9 @@ no internet needed at runtime.
 | [`stewart-teensy/`](stewart-teensy) | Teensy 4.0 | Servo firmware |
 | [`pico-code/`](pico-code) | Pico 2 | Unused PlatformIO template |
 
+The reasons behind this design, rejected options and open questions are in
+[DECISIONS.md](DECISIONS.md).
+
 The web app is being built from first principles: no frontend framework, no build
 step, and the code is written by hand. AI is for guidance and debugging help.
 
@@ -62,6 +65,13 @@ not connect the Teensy to the Pi or a laptop with the servo supply attached unti
 - [ ] PCA9685 VCC is on the Teensy's 3.3V pin, not 5V and not left unconnected.
 - [ ] A multimeter shows no connection between V+ and the Teensy 5V pin.
 
+V+ keeps getting power from the screw terminal. The I2C pins follow VCC, and the Teensy 4.0
+is damaged by more than 3.3V on them. If the V+ wire has to stay, the alternative is to cut
+the link between the VUSB and VIN pads under the Teensy.
+
+Power up with only USB first, then add servo power with the horns or legs detached in case
+the servos jump.
+
 ## Build order
 
 - [ ] Fix the wiring (above).
@@ -71,11 +81,7 @@ not connect the Teensy to the Pi or a laptop with the servo supply attached unti
 - [ ] Connect the page to rosbridge with the browser's built-in `WebSocket`.
 - [ ] Blink the Teensy's LED from a ROS topic through micro-ROS.
 - [ ] Move one servo from a slider, and stop when commands cease.
+- [ ] Measure each servo's angle range, direction and centre.
 - [ ] Port the [inverse kinematics](../stewart_inverse-kinematics.ipynb) to C++, check it
       against the notebook, then drive all six servos.
 - [ ] Start everything when the Pi boots.
-
-## Known firmware bug
-
-In `stewart-teensy/src/main.cpp`, a blank or non-numeric serial line is read as 0,
-which sends all six servos to 0 degrees.
