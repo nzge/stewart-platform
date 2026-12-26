@@ -3,6 +3,15 @@
 These steps follow the official docs but have not been run on the Pi yet. The Pi needs
 internet while you do them, but not afterwards.
 
+## Hardware
+
+- **Board:** it must be a Zero 2 W. The original Zero W is 32-bit and cannot run this setup.
+  Check with `cat /proc/device-tree/model`.
+- **Teensy cable:** use the inner micro-USB port (marked USB, not PWR) with a micro-USB OTG
+  adapter, then a data cable to the Teensy. It should appear as `/dev/ttyACM0`.
+- **Power:** a steady 5V supply into the PWR port, not shared with the servos.
+- **Wi-Fi:** 2.4 GHz only.
+
 ## 1. Flash the SD card
 
 Use Raspberry Pi Imager to write Ubuntu Server 24.04 (64-bit). Set the router's 2.4 GHz
@@ -56,6 +65,10 @@ sudo docker run -it --rm -v /dev:/dev --privileged --net=host microros/micro-ros
 ```bash
 free -h
 ```
+
+As a rule of thumb, "available" above about 100 MB is comfortable. If it is close to zero, or
+swap use keeps climbing while commands are being sent, see the Pi section of
+[DECISIONS.md](../DECISIONS.md).
 
 The agent will not show a connected Teensy until the firmware includes micro-ROS.
 
